@@ -1,0 +1,15 @@
+# .gitignore (place in repository root)
+# Local secrets & environment overrides
+config/localSecrets.cfm
+*.env
+
+# Runtime logs & uploaded files
+logs/
+uploads/
+*.log
+
+# Editor & OS noise
+.vscode/
+.DS_Store
+Thumbs.db
+*.bak
