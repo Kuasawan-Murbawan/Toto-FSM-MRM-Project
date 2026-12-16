@@ -1,6 +1,6 @@
 <cfparam name="attributes.fuseaction" default="dsp_login">
 
-<!--- Handle "" is still considered as having values so cfparam will not overwrite --->
+<!--- fuseaction="" is still considered as having values so cfparam will not overwrite --->
 <cfif NOT len(trim(attributes.fuseaction))>
   <cfset attributes.fuseaction = "dsp_login">
 </cfif>
@@ -14,7 +14,18 @@
   </cfcase>
 
   <cfcase value="act_login">
-
+    <cfinvoke
+      component="sec.index"
+      method="act_login"
+      argumentcollection="#attributes#"
+      returnvariable="stLoginResult"
+    >
+    <cfif stLoginResult.code EQ 0>
+        <cflocation url="index.cfm?fusebox=usr&fuseaction=dsp_landing" addtoken="false">
+    <cfelse>
+        <cfset session.errorMsg = stLoginResult.message>
+        <cflocation url="index.cfm?fusebox=sec&fuseaction=dsp_login" addtoken="false">
+    </cfif>
   </cfcase>
 
   <cfcase value="act_logout">
