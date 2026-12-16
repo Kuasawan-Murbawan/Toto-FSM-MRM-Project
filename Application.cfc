@@ -3,7 +3,7 @@
   <cfset this.applicationTimeout = createTimeSpan(0, 2, 0, 0)>
   <cfset this.sessionManagement = true>
   <cfset this.sessionTimeout = createTimeSpan(0, 0, 30, 0)>
-  <cfset this.datasource = "TotoDSN_v1"
+  <cfset this.datasource = "TotoDSN_v1">
 
   <cffunction name="onSessionStart" returntype="void" output="false">
     <cfset session.isLoggedIn = false>
