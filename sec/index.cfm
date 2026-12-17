@@ -29,6 +29,13 @@
   </cfcase>
 
   <cfcase value="act_logout">
+    <cfinvoke 
+      component="sec.index"
+      method="act_logout"
+      argumentCollection="#attributes#"
+    >
+
+    <cflocation url="index.cfm?fusebox=sec&fuseaction=dsp_login" addtoken="false">
   </cfcase>
 
   <cfdefaultcase>

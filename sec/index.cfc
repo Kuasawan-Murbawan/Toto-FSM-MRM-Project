@@ -14,6 +14,7 @@
   </cffunction>
 
   <cffunction name="act_logout" access="public" returntype="void" output="false">
+    <cfmodule template="act_logout.cfm" attributeCollection="#arguments#">
   </cffunction>
 
 </cfcomponent>
