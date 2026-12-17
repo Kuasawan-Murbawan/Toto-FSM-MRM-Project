@@ -1,5 +1,5 @@
 <!--- usr/dsp_landing.cfm --->
-<cfmodule template="../customtags/disable_direct.cfm" path="#getCurrentTemplatePath()#">
+<cfmodule template="../CustomTags/disable_direct.cfm" path="#getCurrentTemplatePath()#">
 
 <div class="card shadow-sm">
     <div class="card-header bg-dark text-white">

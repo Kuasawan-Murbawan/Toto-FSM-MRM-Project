@@ -30,8 +30,8 @@ BEGIN
     R.vaROLENAME,
     R.iPERMMASK,
     R.btACTIVE AS btROLEACTIVE
-  FROM dbo.USR_USER U
-  JOIN dbo.USR_ROLE R
+  FROM dbo.USR_USER U WITH (NOLOCK)
+  JOIN dbo.USR_ROLE R WITH (NOLOCK)
   ON U.siROLEID = R.siROLEID
   WHERE U.vaUSERNAME = @as_username
     OR  U.vaEMAIL = @as_username

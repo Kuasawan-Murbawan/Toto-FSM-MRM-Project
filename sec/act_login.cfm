@@ -55,6 +55,7 @@
       <cfif spResult GT 0>
         <cfset sessionRotate()>
         <cfset session.isLoggedIn  = true>
+        <cfset session.userID      = qUser.iUSERID>
         <cfset session.roleID      = qUser.siROLEID>
         <cfset session.roleCode    = qUser.vaROLECODE>
         <cfset session.roleName    = qUser.vaROLENAME>

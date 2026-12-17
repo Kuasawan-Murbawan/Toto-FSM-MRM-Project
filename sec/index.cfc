@@ -4,7 +4,7 @@
     <cfargument name="username" type="string" required="false" default="">
     <cfargument name="password" type="string" required="false" default="">
 
-    <cfset var stResult = {code=-2, message="Invalid username or password"}>
+    <cfset var result = {code=-2, message="Invalid username or password"}>
     <cfset arguments.username = trim(arguments.username)>
     <cfset arguments.password = trim(arguments.password)>
 

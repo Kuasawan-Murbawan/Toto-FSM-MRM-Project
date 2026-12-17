@@ -1,5 +1,9 @@
 
-<cfparam name="attributes.fuseaction" default="">
+<cfparam name="attributes.fuseaction" default="dsp_landing">
+
+<cfif NOT len(trim(attributes.fuseaction))>
+  <cfset attributes.fuseaction = "dsp_landing">
+</cfif>
 
 <cfswitch expression="#lCase(trim(attributes.fuseaction))#">
     <cfcase value="dsp_landing">

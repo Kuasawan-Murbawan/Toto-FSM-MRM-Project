@@ -8,7 +8,7 @@
 <cfparam name="attributes.fusebox" default="sec">
 <cfparam name="attributes.fuseaction" default="">
 
-<cfswitch expression="#lCase(attributes.fusebox)#">
+<cfswitch expression="#lCase(trim(attributes.fusebox))#">
   <cfcase value="sec">
     <cfinclude template="sec/index.cfm">
   </cfcase>
