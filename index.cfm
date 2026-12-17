@@ -1,4 +1,7 @@
 <cfset attributes = {}>
+
+<!--- merge url and form values into attributes --->
+<!--- true is for allowing the new value overwrites the previous value --->
 <cfset structAppend(attributes, url, true)>
 <cfset structAppend(attributes, form, true)>
 
