@@ -18,7 +18,7 @@
           <div class="ml-auto d-flex align-items-center text-white">
             <span class="mr-3">
               <cfoutput>
-                #encodeForHTML(session.fullName)# ([#encodeForHTML(session.roleCode)#])
+                #encodeForHTML(session.fullName)# (#encodeForHTML(session.roleCode)#)
               </cfoutput>
             </span>
             <a class="btn btn-outline-light btn-sm" href="index.cfm?fusebox=sec&fuseaction=act_logout">Logout</a>
