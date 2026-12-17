@@ -11,6 +11,8 @@
     <cfset session.userID = 0>
     <cfset session.roleID = 0>
     <cfset session.roleCode = "">
+    <cfset session.roleName = "">
+    <cfset session.contactMask = 0>
     <cfset session.permMask = 0>
     <cfset session.fullName = "">
   </cffunction>
@@ -26,6 +28,7 @@
     <cfif NOT session.isLoggedIn AND reqFuseBox NEQ "sec">
       <cfset session.errorMsg = "Please log in to continue">
       <cflocation url="index.cfm?fusebox=sec&fuseaction=dsp_login" addtoken="false">
+      <cfreturn false>
     </cfif>
 
     <cfreturn true>
