@@ -9,9 +9,13 @@
   <a href="index.cfm?fusebox=dev&fuseaction=dsp_users">Manage Users</a>
 </cfif>
 
+<br/>
+
 <cfif application.rbac.hasPermission(application.PERM.VIEW_AUDIT)>
   <a href="index.cfm?fusebox=dev&fuseaction=dsp_audit">View Audit Logs</a>
 </cfif>
+
+<br/>
 
 <cfif application.rbac.hasPermission(application.PERM.ASSIGN_JOB)>
   <a href="index.cfm?fusebox=job&fuseaction=dsp_list">View Jobs</a>

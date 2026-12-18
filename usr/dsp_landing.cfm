@@ -8,7 +8,7 @@
     <cfset structDelete(session, "errorMsg")>
 </cfif>
 
-
+<!--- CONTROL PAGES TO BE CREATED USING session roleCode --->
 <cfswitch expression="#uCase(trim(session.roleCode))#">
     <cfcase value="DEV">
         <cfinclude template="dsp_landing_dev.cfm">

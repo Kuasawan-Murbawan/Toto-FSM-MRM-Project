@@ -8,12 +8,12 @@ component{
 
     // APP CONSTANTS: 6-bit, max=63
     application.PERM = {
-      FIELD_WORK  : 1, // BIT 1: execute field work (check in, upload evidence)
-      MANAGE_ASSET: 2, // BIT 2: manage assets (lifts, etc)
-      ASSIGN_JOB  : 3, // BIT 3: create, assign job to technicians
-      REVIEW_JOB  : 4, // BIT 4: review completed job (docs, signed doc)
-      VIEW_AUDIT  : 5, // BIT 5: view system auditing logs
-      MANAGE_SYS  : 6  // BIT 6: manage users, roles and permission
+      FIELD_WORK  : 1, // BIT 0: execute field work (check in, upload evidence)
+      MANAGE_ASSET: 2, // BIT 1: manage clients & assets (lifts, etc)
+      ASSIGN_JOB  : 4, // BIT 2: create, assign job to technicians
+      REVIEW_JOB  : 8, // BIT 3: review completed job (docs, signed doc)
+      VIEW_AUDIT  : 16, // BIT 4: view system auditing logs
+      MANAGE_SYS  : 32  // BIT 5: manage users, roles and permission
     }
 
     // Fusebox-level roles rules
