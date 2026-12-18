@@ -26,11 +26,13 @@ component{
       "dev" : "DEV"
     }
 
+    application.rbac = createObject("component", "sec.rbac");
+
     return true;
   }
 
 
-  <!--- Trigger the first time user access the system --->
+  // Trigger the first time user access the system 
   public void function onSessionStart() {
         session.isLoggedIn  = false;
         session.userID      = 0;
@@ -43,29 +45,29 @@ component{
   }
 
  
-  <!--- every http request will go here first, so make sure the function is lightweight --->
+  // every http request will go here first, so make sure the function is lightweight --->
   public boolean function onRequestStart(required string targetPage){
     // reset the app vars
     if(structKeyExists(url, "reinit") && url.reinit EQ "1"){
       onApplicationStart();
     }
 
-    <!--- Fetch fusebox value in url --->
+    //- Fetch fusebox value in url --->
     var reqFuseBox = lCase(trim(url.fusebox ? : form.fusebox ? : "sec"));
 
-    <!--- 1. allow login & register --->
+    // 1. allow login & register --->
     if(reqFuseBox EQ "sec"){
       return true;
     }
 
-    <!--- 2. Other request must be authenticated --->
+    // 2. Other request must be authenticated --->
     if(!structKeyExists(session, "isLoggedIn") || !session.isLoggedIn){
       session.errorMsg = "Please log in to continue";
       location(url="index.cfm?fusebox=sec&fuseaction=dsp_login", addtoken="false");
       return false;
     }
 
-    <!--- 3. Roles check --->
+    // 3. Roles check --->
     if(structKeyExists(application.FUSEBOX_ROLES, reqFuseBox)){
 
       var allowedRoles = application.FUSEBOX_ROLES[reqFuseBox];
