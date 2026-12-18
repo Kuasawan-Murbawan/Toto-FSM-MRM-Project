@@ -1,36 +1,84 @@
-<cfcomponent output="false">
-  <cfset this.name = "TotoApp_v1">
-  <cfset this.applicationTimeout = createTimeSpan(0, 2, 0, 0)>
-  <cfset this.sessionManagement = true>
-  <cfset this.sessionTimeout = createTimeSpan(0, 0, 30, 0)>
-  <cfset this.datasource = "TotoDSN_v1">
+component{
+    this.name               = "TotoApp_v1";
+    this.sessionManagement  = true;
+    this.sessionTimeout     = createTimeSpan(0, 0, 30, 0);
+    this.datasource         = "TotoDSN_v1";
+
+  public boolean function onApplicationStart(){
+
+    // APP CONSTANTS: 6-bit, max=63
+    application.PERM = {
+      FIELD_WORK  : 1, // BIT 1: execute field work (check in, upload evidence)
+      MANAGE_ASSET: 2, // BIT 2: manage assets (lifts, etc)
+      ASSIGN_JOB  : 3, // BIT 3: create, assign job to technicians
+      REVIEW_JOB  : 4, // BIT 4: review completed job (docs, signed doc)
+      VIEW_AUDIT  : 5, // BIT 5: view system auditing logs
+      MANAGE_SYS  : 6  // BIT 6: manage users, roles and permission
+    }
+
+    // Fusebox-level roles rules
+    // allowed roles for each module
+    application.FUSEBOX_ROLES = {
+      "usr" : "DEV,ADM,TECH",
+      "cli" : "DEV,ADM",
+      "ast" : "DEV,ADM",
+      "job" : "DEV,ADM,TECH",
+      "dev" : "DEV"
+    }
+
+    return true;
+  }
+
 
   <!--- Trigger the first time user access the system --->
-  <cffunction name="onSessionStart" returntype="void" output="false">
-    <cfset session.isLoggedIn = false>
-    <cfset session.userID = 0>
-    <cfset session.roleID = 0>
-    <cfset session.roleCode = "">
-    <cfset session.roleName = "">
-    <cfset session.contactMask = 0>
-    <cfset session.permMask = 0>
-    <cfset session.fullName = "">
-  </cffunction>
+  public void function onSessionStart() {
+        session.isLoggedIn  = false;
+        session.userID      = 0;
+        session.roleID      = 0;
+        session.roleCode    = "";
+        session.roleName    = "";
+        session.permMask    = 0;
+        session.contactMask = 0;
+        session.fullName    = "";
+  }
 
+ 
   <!--- every http request will go here first, so make sure the function is lightweight --->
-  <cffunction name="onRequestStart" returntype="boolean" output="false">
-    <cfargument name="targetPage" type="string" required="true">
+  public boolean function onRequestStart(required string targetPage){
+    // reset the app vars
+    if(structKeyExists(url, "reinit") && url.reinit EQ "1"){
+      onApplicationStart();
+    }
 
-    <cfparam name="session.isLoggedIn" default="false">
-    <cfset var reqFuseBox = lCase(trim(url.fusebox ? : form.fusebox ?: "sec"))>
+    <!--- Fetch fusebox value in url --->
+    var reqFuseBox = lCase(trim(url.fusebox ? : form.fusebox ? : "sec"));
 
-    <!--- If user trying to directly access the protected url using fusebox=usr, fuseaction=dsp_landing --->
-    <cfif NOT session.isLoggedIn AND reqFuseBox NEQ "sec">
-      <cfset session.errorMsg = "Please log in to continue">
-      <cflocation url="index.cfm?fusebox=sec&fuseaction=dsp_login" addtoken="false">
-      <cfreturn false>
-    </cfif>
+    <!--- 1. allow login & register --->
+    if(reqFuseBox EQ "sec"){
+      return true;
+    }
 
-    <cfreturn true>
-  </cffunction>
-</cfcomponent>
+    <!--- 2. Other request must be authenticated --->
+    if(!structKeyExists(session, "isLoggedIn") || !session.isLoggedIn){
+      session.errorMsg = "Please log in to continue";
+      location(url="index.cfm?fusebox=sec&fuseaction=dsp_login", addtoken="false");
+      return false;
+    }
+
+    <!--- 3. Roles check --->
+    if(structKeyExists(application.FUSEBOX_ROLES, reqFuseBox)){
+
+      var allowedRoles = application.FUSEBOX_ROLES[reqFuseBox];
+
+      if(listFindNoCase(allowedRoles, session.roleCode) EQ 0){
+        session.errorMsg = "Access denied: your role can't access this page";
+        location(url="index.cfm?fusebox=usr&fuseaction=dsp_landing", addtoken="false");
+        return false;
+      }
+    }
+
+    return true;
+
+  }
+
+}
