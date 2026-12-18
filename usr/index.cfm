@@ -1,7 +1,7 @@
 
 <cfparam name="attributes.fuseaction" default="dsp_landing">
 
-<cfif NOT len(trim(attributes.fuseaction))>
+<cfif NOT structKeyExists(attributes, "fuseaction") OR NOT len(trim(attributes.fuseaction))>
   <cfset attributes.fuseaction = "dsp_landing">
 </cfif>
 
