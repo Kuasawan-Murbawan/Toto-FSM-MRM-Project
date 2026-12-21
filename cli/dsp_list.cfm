@@ -20,7 +20,7 @@
 
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">Clients</h4>
-    <a class="btn btn-primary btn-sm" href="index.cfm?fusebox=cli&fuseaction=dsp_form">+ Add Client</a>
+    <a class="btn btn-primary btn-sm" href="index.cfm?fusebox=cli&fuseaction=dsp_client_form">+ Add Client</a>
   </div>
 
   <form method="get" action="index.cfm" class="form-inline mb-3">

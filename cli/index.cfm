@@ -11,4 +11,10 @@
     <cfinclude template="../layout/footer.cfm">
   </cfcase>
 
+  <cfcase value="dsp_client_form">
+    <cfinclude template="../layout/header.cfm">  
+    <cfinclude template="dsp_client_form.cfm">  
+    <cfinclude template="../layout/footer.cfm">  
+  </cfcase>
+
 </cfswitch>
