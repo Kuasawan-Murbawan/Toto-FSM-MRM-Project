@@ -71,7 +71,7 @@ BEGIN
         RETURN;
       END;
 
-      DECLARE @summary NVARCHAR(255) = @ava_clientcode + N' - ' + @ava_clientname;
+      DECLARE @summary NVARCHAR(255) =  N'entityID: clientID - ' + @ava_clientname;
 
       EXEC dbo.sspAUDActivityInsert
           @ai_userid      = @ai_userid,
