@@ -17,7 +17,7 @@ AS
 /*******************************************************************************
 sspCLIInsert
 ----------------
-Insert client procedure.
+Insert client.
 Insert into CLI_CLIENT & call sspAUDActivityInsert
 
 Parameters:

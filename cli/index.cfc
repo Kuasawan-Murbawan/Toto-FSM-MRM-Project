@@ -13,4 +13,13 @@
     <cfreturn result>
   </cffunction>
 
+  <cffunction name="act_update_client" access="public" returntype="struct" output="false">
+    <cfargument name="clientID" type="integer" required="true" default="">
+    
+    <cfset var result = {code=-1, message ="Failed to update client"}>
+
+    <cfmodule template="act_update_client.cfm" attributecollection="#arguments#">
+    <cfreturn result>
+  </cffunction>
+
 </cfcomponent>

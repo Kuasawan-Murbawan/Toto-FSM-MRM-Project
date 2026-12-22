@@ -61,7 +61,7 @@
                         </td>
                         <td class="text-right">
                             <a class="btn btn-sm btn-info" href="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#iCLIENTID#">Assets</a>
-                            <a class="btn btn-sm btn-outline-primary" href="index.cfm?fusebox=cli&fuseaction=dsp_form&clientID=#iCLIENTID#">Edit</a>
+                            <a class="btn btn-sm btn-outline-primary" href="index.cfm?fusebox=cli&fuseaction=dsp_client_update&clientID=#iCLIENTID#">Edit</a>
                         </td>
                     </tr>
                 </cfoutput>

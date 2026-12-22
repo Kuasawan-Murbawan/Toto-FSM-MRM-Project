@@ -23,6 +23,12 @@
     <cfinclude template="../layout/footer.cfm">
   </cfcase>
 
+  <cfcase value="dsp_client_update">
+    <cfinclude template="../layout/header.cfm">
+    <cfinclude template="dsp_client_update.cfm">
+    <cfinclude template="../layout/footer.cfm">
+  </cfcase>
+
   <cfcase value="act_save_client">
     <cfinvoke
       component="cli.index"
@@ -37,6 +43,22 @@
         <cfset session.errorMsg = stSaveResult.message>
         <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_client_form" addtoken="false">
     </cfif>
+  </cfcase>
+
+  <cfcase value="act_update_client">
+    <cfinvoke
+      component="cli.index"
+      method="act_update_client"
+      argumentcollection="#attributes#"
+      returnvariable="stUpdateResult"
+    >
+    <cfif stUpdateResult.code EQ 0>
+        <cfset session.flashMsg = stUpdateResult.message>
+    <cfelse>
+        <cfset session.errorMsg = stUpdateResult.message>
+    </cfif>
+
+    <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_list" addtoken="false">
   </cfcase>
 
 </cfswitch>
