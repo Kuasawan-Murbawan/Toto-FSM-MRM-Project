@@ -17,4 +17,20 @@
     <cfinclude template="../layout/footer.cfm">  
   </cfcase>
 
+  <cfcase value="act_save_client">
+    <cfinvoke
+      component="cli.index"
+      method="act_save_client"
+      argumentcollection="#attributes#"
+      returnvariable="stSaveResult"
+    >
+    <cfif stSaveResult.code EQ 0>
+        <cfset session.flashMsg = stSaveResult.message>
+        <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_list" addtoken="false">
+    <cfelse>
+        <cfset session.errorMsg = stSaveResult.message>
+        <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_client_form" addtoken="false">
+    </cfif>
+  </cfcase>
+
 </cfswitch>

@@ -6,6 +6,11 @@
 <cfset clientContactName  = "">
 <cfset clientContactPhone = "">
 
+<cfif structKeyExists(session, "errorMsg") AND len(trim(session.errorMsg))>
+    <div class="alert alert-danger"><cfoutput>#encodeForHTML(session.errorMsg)#</cfoutput></div>
+    <cfset structDelete(session, "errorMsg")>
+</cfif>
+
 <h4>Add Client</h4>
 <form method="post" action="index.cfm?fusebox=cli&fuseaction=act_save_client">
   <div class="form-row">
@@ -21,7 +26,7 @@
 
   <div class="form-group">
       <label>Address</label>
-      <input type="text" name="address" class="form-control" maxlength="255">
+      <input type="text" name="clientAddress" class="form-control" maxlength="255">
   </div>
 
   <div class="form-row">
@@ -33,5 +38,7 @@
       <label>Contact Phone</label>
       <input type="text" name="contactPhone" class="form-control" maxlength="30">
   </div>
+
+  <button type="submit" class="btn btn-primary">Save Client</button>
 
 </form>
