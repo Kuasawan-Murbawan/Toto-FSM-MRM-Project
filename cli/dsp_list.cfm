@@ -46,7 +46,11 @@
                 <cfoutput query="qClients">
                     <tr>
                         <td>#encodeForHTML(vaCLIENTCODE)#</td>
-                        <td>#encodeForHTML(vaCLIENTNAME)#</td>
+                        <td>
+                            <a href="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#iCLIENTID#">
+                                #encodeForHTML(vaCLIENTNAME)#
+                            </a>                            
+                            </td>
                         <td>#encodeForHTML(vaCONTACTNAME ?: "-")# <cfif len(vaCONTACTPHONE ?: "")>(#encodeForHTML(vaCONTACTPHONE)#)</cfif></td>
                         <td>
                             <cfif btACTIVE>
@@ -56,7 +60,7 @@
                             </cfif>
                         </td>
                         <td class="text-right">
-                            <a class="btn btn-sm btn-info" href="index.cfm?fusebox=cli&fuseaction=dsp_assets&clientID=#iCLIENTID#">Assets</a>
+                            <a class="btn btn-sm btn-info" href="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#iCLIENTID#">Assets</a>
                             <a class="btn btn-sm btn-outline-primary" href="index.cfm?fusebox=cli&fuseaction=dsp_form&clientID=#iCLIENTID#">Edit</a>
                         </td>
                     </tr>

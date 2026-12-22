@@ -17,6 +17,12 @@
     <cfinclude template="../layout/footer.cfm">  
   </cfcase>
 
+  <cfcase value="dsp_client_details">
+    <cfinclude template="../layout/header.cfm">
+    <cfinclude template="dsp_cli_details.cfm">
+    <cfinclude template="../layout/footer.cfm">
+  </cfcase>
+
   <cfcase value="act_save_client">
     <cfinvoke
       component="cli.index"

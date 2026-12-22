@@ -10,7 +10,7 @@ AS
 /*******************************************************************************
 sspCLISelect
 ----------------
-Fetch client procedure.
+Fetch client details.
 Can be searched or by Client ID
 NO INFO ABOUT THE ASSETS YET
 
