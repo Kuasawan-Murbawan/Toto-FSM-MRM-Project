@@ -84,4 +84,19 @@
       </cfif>
   </cfcase>
 
+  <cfcase value="act_toggle_asset">
+      <cfinvoke
+          component="cli.index"
+          method="act_toggle_asset"
+          argumentcollection="#attributes#"
+          returnvariable="stToggleResult"
+      >
+      <cfset targetClientID = val(stToggleResult.clientID ?: attributes.clientID ?: 0)>
+      <cfif stToggleResult.code EQ 0>
+          <cfset session.flashMsg = stToggleResult.message>
+      <cfelse>
+          <cfset session.errorMsg = stToggleResult.message>
+      </cfif>
+      <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#targetClientID#" addtoken="false">
+  </cfcase>
 </cfswitch>
