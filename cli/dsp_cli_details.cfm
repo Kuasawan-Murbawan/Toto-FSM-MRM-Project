@@ -49,7 +49,18 @@
 
   <div class="container mt-5 p-0" id="asset">
 
-    <h2>Asset List</h2>
+    <div class="row justify-content-between">
+        <div class="col-4">
+            <h2>Asset List</h2>
+        </div>
+       <div class="mr-3">
+            <a class="btn btn-primary btn-sm"
+              href="index.cfm?fusebox=cli&fuseaction=dsp_asset_form&clientID=<cfoutput>#val(qClient.iCLIENTID)#</cfoutput>">
+                + Add Asset
+            </a>
+        </div>
+    </div>
+
     <cfif qAssetLift.recordCount EQ 0>
       No records found.
     <cfelse>
@@ -59,15 +70,25 @@
           <th>Label</th>
           <th>Building Block</th>
           <th>Date Created</th>
+          <th>Status</th>
         </thead>
 
         <tbody>
           <cfoutput query="qAssetLift">
-            <tr>
+            <tr <cfif qAssetLift.btACTIVE EQ 0>
+              class="bg-secondary text-white"
+            </cfif>>
               <td>#iLIFTID#</td>
               <td>#vaLIFTLABEL#</td>
               <td>#vaBUILDINGBLOCK#</td>
               <td>#dtCREATED#</td>
+              <td>
+                <cfif qAssetLift.btACTIVE EQ 1>
+                  In service
+                <cfelse>
+                  Inactive
+                </cfif>
+              </td>
             </tr>
           </cfoutput>
         </tbody>

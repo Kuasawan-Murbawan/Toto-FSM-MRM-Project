@@ -27,7 +27,7 @@ BEGIN
     FROM dbo.AST_LIFT WITH(NOLOCK)
     WHERE 
       iCLIENTID = @ai_clientid
-      AND btACTIVE = 1
-    ORDER BY iLIFTID ASC;
+    ORDER BY btACTIVE DESC,
+		iLIFTID ASC;
 
 END;

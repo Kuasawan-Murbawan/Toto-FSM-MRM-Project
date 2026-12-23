@@ -22,4 +22,17 @@
     <cfreturn result>
   </cffunction>
 
+  <cffunction name="act_save_asset" access="public" returntype="struct" output="false">
+      <cfargument name="clientID"      type="numeric" required="false" default="0">
+      <cfargument name="clientCode"    type="string"  required="false" default="">
+      <cfargument name="buildingBlock" type="string"  required="false" default="">
+      <cfargument name="liftLabel"     type="string"  required="false" default="">
+      <cfargument name="btActive"      type="string"  required="false" default="0">
+
+      <cfset var result = { code = -1, message = "Failed to save asset", clientID = val(arguments.clientID) }>
+
+      <cfmodule template="act_save_asset.cfm" attributeCollection="#arguments#">
+      <cfreturn result>
+  </cffunction>
+
 </cfcomponent>

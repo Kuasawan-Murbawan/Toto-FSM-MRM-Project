@@ -29,6 +29,12 @@
     <cfinclude template="../layout/footer.cfm">
   </cfcase>
 
+  <cfcase value="dsp_asset_form">
+    <cfinclude template="../layout/header.cfm">
+    <cfinclude template="dsp_asset_form.cfm">
+    <cfinclude template="../layout/footer.cfm">
+  </cfcase>
+
   <cfcase value="act_save_client">
     <cfinvoke
       component="cli.index"
@@ -59,6 +65,23 @@
     </cfif>
 
     <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_list" addtoken="false">
+  </cfcase>
+
+  <cfcase value="act_save_asset">
+      <cfinvoke
+          component="cli.index"
+          method="act_save_asset"
+          argumentcollection="#attributes#"
+          returnvariable="stSaveResult"
+      >
+      <cfset targetClientID = val(stSaveResult.clientID ?: attributes.clientID ?: 0)>
+      <cfif stSaveResult.code EQ 0>
+          <cfset session.flashMsg = stSaveResult.message>
+          <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#targetClientID#" addtoken="false">
+      <cfelse>
+          <cfset session.errorMsg = stSaveResult.message>
+          <cflocation url="index.cfm?fusebox=cli&fuseaction=dsp_asset_form&clientID=#targetClientID#" addtoken="false">
+      </cfif>
   </cfcase>
 
 </cfswitch>
