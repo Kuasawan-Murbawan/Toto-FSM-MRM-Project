@@ -29,7 +29,7 @@
 
             <cfif application.rbac.hasPermission(application.PERM.MANAGE_ASSET)>
               <li class="nav-item">
-                <a class="nav-link" href="index.cfm?fusebox=cli&fuseaction=dsp_list">Clients &amp; Lifts</a>
+                <a class="nav-link" href="index.cfm?fusebox=cli&fuseaction=dsp_list">Clients</a>
               </li>
             </cfif>
 

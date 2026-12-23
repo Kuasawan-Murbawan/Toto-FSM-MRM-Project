@@ -46,7 +46,7 @@
       <cfprocparam type="in"  dbvarname="@as_remarks"         value="#res.message#"         cfsqltype="CF_SQL_NVARCHAR">
       <cfprocparam type="in"  dbvarname="@ab_success"         value="#isLoginValid ? 1:0#"  cfsqltype="CF_SQL_BIT">
       <cfprocparam type="in"  dbvarname="@ab_updateLastLogin" value="#updateLastLogin#"     cfsqltype="CF_SQL_BIT">
-      <cfprocparam type="out" dbvarname="@ai_result"          variable="spResult"          cfsqltype="CF_SQL_INTEGER">
+      <cfprocparam type="out" dbvarname="@ai_result"          variable="spResult"           cfsqltype="CF_SQL_INTEGER">
     </cfstoredproc>
 
     <!--- 5. Log in successful attempt --->

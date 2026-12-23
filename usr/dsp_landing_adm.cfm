@@ -14,7 +14,7 @@
 
 <!--- 2. MANAGE CLIENTS & ASSETS --->
 <cfif application.rbac.hasPermission(application.PERM.MANAGE_ASSET)>
-  <a href="index.cfm?fusebox=cli&fuseaction=dsp_list">Manage Assets</a>
+  <a href="index.cfm?fusebox=cli&fuseaction=dsp_list">Manage Clients</a>
 </cfif>
 
 <br/>

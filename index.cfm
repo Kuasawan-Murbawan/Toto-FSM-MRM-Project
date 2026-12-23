@@ -17,6 +17,10 @@
     <cfinclude template="usr/index.cfm">
   </cfcase>
 
+  <cfcase value="cli">
+    <cfinclude template="cli/index.cfm">
+  </cfcase>
+
   <cfdefaultcase>
     <cflocation url="index.cfm?fusebox=sec&fuseaction=dsp_login" addtoken="false">
   </cfdefaultcase>
