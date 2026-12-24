@@ -12,7 +12,7 @@ sspCLISelect
 ----------------
 Fetch client details.
 Can be searched or by Client ID
-NO INFO ABOUT THE ASSETS YET
+Asset will use different SP
 
 Parameters:
             @ai_clientid          : user's prompt for client id

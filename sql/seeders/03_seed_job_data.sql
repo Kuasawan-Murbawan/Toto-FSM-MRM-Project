@@ -10,7 +10,6 @@ GO
       - in prog, done check in, before photo uploaded
       - completed job, uploaded before, after, signed docs, Terminal: 1
       - cancelled job, Terminal: 0
-
 */
 
 SET NOCOUNT ON;

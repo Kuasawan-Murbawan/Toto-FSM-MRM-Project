@@ -57,6 +57,11 @@
     </div>
   </div>
 
+  <cfoutput>
+      <a href="index.cfm?fusebox=job&fuseaction=dsp_job_list&clientID=#clientID#">Job Tickets</a>
+
+  </cfoutput>
+
   <div class="container mt-5 p-0" id="asset">
 
     <div class="row justify-content-between">
