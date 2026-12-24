@@ -260,3 +260,198 @@ BEGIN CATCH
     THROW;
 END CATCH;
 GO
+
+USE TotoDB_v1;
+GO
+
+SET NOCOUNT ON;
+
+BEGIN TRY
+    BEGIN TRAN;
+
+    DECLARE
+        @stOpen     SMALLINT = (SELECT siSTATUSID FROM dbo.JOB_STATUS WHERE vaSTATUSCODE = N'OPEN'),
+        @stAssigned SMALLINT = (SELECT siSTATUSID FROM dbo.JOB_STATUS WHERE vaSTATUSCODE = N'ASSIGNED'),
+        @stInProg   SMALLINT = (SELECT siSTATUSID FROM dbo.JOB_STATUS WHERE vaSTATUSCODE = N'INPROG'),
+        @stDone     SMALLINT = (SELECT siSTATUSID FROM dbo.JOB_STATUS WHERE vaSTATUSCODE = N'DONE'),
+        @stCancel   SMALLINT = (SELECT siSTATUSID FROM dbo.JOB_STATUS WHERE vaSTATUSCODE = N'CANCEL');
+
+    DECLARE
+        @createdBy INT = 2,
+        @techId    INT = 3,
+        @now       DATETIME2(0) = SYSUTCDATETIME();
+
+    -- 1. Stage the 10 tickets with exact iCLIENTID + iLIFTID pairs from AST_LIFT
+    DECLARE @Seed TABLE (
+        vaJOBNO         NVARCHAR(20)  NOT NULL,
+        iCLIENTID       INT           NOT NULL,
+        iLIFTID         INT           NOT NULL,
+        siSTATUSID      SMALLINT      NOT NULL,
+        siPRIORITY      SMALLINT      NOT NULL,
+        iASSIGNEDTECHID INT           NULL,
+        vaREPORTEDFAULT NVARCHAR(500) NOT NULL,
+        vaCALLERNAME    NVARCHAR(200) NULL,
+        vaCALLERPHONE   NVARCHAR(20)  NULL,
+        vaISSUE         NVARCHAR(250) NULL,
+        vaSOLUTION      NVARCHAR(500) NULL,
+        vaREMARKS       NVARCHAR(250) NULL,
+        dtCREATED       DATETIME2(0)  NOT NULL,
+        dtASSIGNED      DATETIME2(0)  NULL,
+        dtCHECKIN       DATETIME2(0)  NULL,
+        dtCOMPLETED     DATETIME2(0)  NULL,
+        dtUPDATED       DATETIME2(0)  NULL
+    );
+
+    INSERT INTO @Seed (
+        vaJOBNO, iCLIENTID, iLIFTID, siSTATUSID, siPRIORITY, iASSIGNEDTECHID,
+        vaREPORTEDFAULT, vaCALLERNAME, vaCALLERPHONE,
+        vaISSUE, vaSOLUTION, vaREMARKS,
+        dtCREATED, dtASSIGNED, dtCHECKIN, dtCOMPLETED, dtUPDATED
+    )
+    VALUES
+        -- Client 2: Hospital Kuala Lumpur (Lifts: 1005, 1006, 1007)
+        (N'JOB-2026-0006', 2, 1005, @stOpen,     3, NULL,
+         N'Stretcher lift stuck at Ground Floor; doors reopening repeatedly.',
+         N'Dr. Rizal Ahmad', N'03-2615 5510',
+         NULL, NULL, NULL,
+         DATEADD(HOUR, -3, @now), NULL, NULL, NULL, NULL),
+
+        (N'JOB-2026-0007', 2, 1007, @stAssigned, 2, @techId,
+         N'Intercom inside Maternity Wing lift produces static only.',
+         N'Nurul Hidayah', N'012-8841203',
+         NULL, NULL, N'Check emergency phone wiring at machine room.',
+         DATEADD(HOUR, -10, @now), DATEADD(HOUR, -9, @now), NULL, NULL, DATEADD(HOUR, -9, @now)),
+
+        -- Client 3: Hospital Sultanah Aminah (Lifts: 1008, 1009, 1010)
+        (N'JOB-2026-0008', 3, 1008, @stInProg,   3, @techId,
+         N'Unusual vibration and humming sound from traction motor.',
+         N'Hafizuddin Ali', N'07-223 1602',
+         N'Worn guide shoe liner on car side.', NULL, N'Replacement liner in progress.',
+         DATEADD(HOUR, -18, @now), DATEADD(HOUR, -16, @now), DATEADD(HOUR, -2, @now), NULL, DATEADD(HOUR, -2, @now)),
+
+        (N'JOB-2026-0009', 3, 1010, @stDone,     1, @techId,
+         N'Floor indicator display at Level 5 dimmed.',
+         N'Kavitha Devi', N'019-7712345',
+         N'Loose ribbon cable on Level 5 COP/LOP board.',
+         N'Reseated connector and secured mounting clip.',
+         N'Tested OK across all floors.',
+         DATEADD(DAY, -4, @now), DATEADD(DAY, -4, @now), DATEADD(HOUR, -92, @now), DATEADD(HOUR, -90, @now), DATEADD(HOUR, -90, @now)),
+
+        -- Client 4: Hospital Pulau Pinang (Lifts: 1011, 1012, 1013)
+        (N'JOB-2026-0010', 4, 1011, @stOpen,     2, NULL,
+         N'Overload buzzer triggers with only 4 passengers inside.',
+         N'Chong Wei Ming', N'04-222 5312',
+         NULL, NULL, NULL,
+         DATEADD(HOUR, -6, @now), NULL, NULL, NULL, NULL),
+
+        (N'JOB-2026-0011', 4, 1013, @stCancel,   1, NULL,
+         N'False alarm reported for air-conditioning failure inside lift car.',
+         N'Siti Mariam', N'016-4459821',
+         NULL, NULL, N'Cancelled — fan switch was turned off by cleaning crew.',
+         DATEADD(DAY, -2, @now), NULL, NULL, NULL, DATEADD(HOUR, -44, @now)),
+
+        -- Client 5: Hospital Tengku Ampuan Rahimah (Lifts: 1014, 1015, 1016)
+        (N'JOB-2026-0012', 5, 1014, @stAssigned, 3, @techId,
+         N'Lift skips Level 3 during peak morning hours.',
+         N'Arvind Kumar', N'03-3375 7045',
+         NULL, NULL, N'Verify hall call button and landing sensor.',
+         DATEADD(HOUR, -14, @now), DATEADD(HOUR, -12, @now), NULL, NULL, DATEADD(HOUR, -12, @now)),
+
+        -- Client 6: KPJ Selangor Specialist (Lift 1017 is currently btACTIVE = 0)
+        (N'JOB-2026-0013', 6, 1017, @stCancel,   2, NULL,
+         N'Door closing speed feels too slow on Main Building lift.',
+         N'Zainal Abidin', N'03-5543 1188',
+         NULL, NULL, N'Cancelled — lift P1 decommissioned/inactive for servicing.',
+         DATEADD(DAY, -1, @now), NULL, NULL, NULL, DATEADD(HOUR, -20, @now)),
+
+        -- Client 13: IOI City Mall (Lifts: 1019, 1020, 1021)
+        (N'JOB-2026-0014', 13, 1019, @stDone,    2, @techId,
+         N'Rattling aluminium trim on East Court scenic lift.',
+         N'Syafiq Aniq', N'012-3455688',
+         N'Loose decorative aluminium beading on rear panel.',
+         N'Tightened fasteners and applied damping strip.',
+         N'Verified quiet operation by mall ops.',
+         DATEADD(DAY, -3, @now), DATEADD(DAY, -3, @now), DATEADD(HOUR, -68, @now), DATEADD(HOUR, -66, @now), DATEADD(HOUR, -66, @now)),
+
+        (N'JOB-2026-0015', 13, 1021, @stOpen,    3, NULL,
+         N'Service Core lift stuck with door half-open at Basement 2.',
+         N'Syafiq Aniq', N'012-3455688',
+         NULL, NULL, NULL,
+         DATEADD(MINUTE, -50, @now), NULL, NULL, NULL, NULL);
+
+    -- 2. Insert tickets that do not already exist
+    INSERT INTO dbo.JOB_TICKET (
+        vaJOBNO, iCLIENTID, iLIFTID, iCREATEDBY, iASSIGNEDTECHID,
+        siSTATUSID, siPRIORITY, vaREPORTEDFAULT, vaCALLERNAME, vaCALLERPHONE,
+        vaISSUE, vaSOLUTION, vaREMARKS,
+        dtASSIGNED, dtCHECKIN, dtCOMPLETED, dtCREATED, dtUPDATED
+    )
+    SELECT
+        s.vaJOBNO, s.iCLIENTID, s.iLIFTID, @createdBy, s.iASSIGNEDTECHID,
+        s.siSTATUSID, s.siPRIORITY, s.vaREPORTEDFAULT, s.vaCALLERNAME, s.vaCALLERPHONE,
+        s.vaISSUE, s.vaSOLUTION, s.vaREMARKS,
+        s.dtASSIGNED, s.dtCHECKIN, s.dtCOMPLETED, s.dtCREATED, s.dtUPDATED
+    FROM @Seed s
+    WHERE NOT EXISTS (
+        SELECT 1 FROM dbo.JOB_TICKET t WHERE t.vaJOBNO = s.vaJOBNO
+    );
+
+    -- 3. Insert initial OPEN status log for each newly seeded ticket
+    INSERT INTO dbo.JOB_STATUSLOG (iJOBID, siFROMSTATUS, siTOSTATUS, iACTIONBY, vaREMARKS, dtACTION)
+    SELECT t.iJOBID, NULL, @stOpen, @createdBy, N'Ticket created.', s.dtCREATED
+    FROM @Seed s
+    JOIN dbo.JOB_TICKET t ON t.vaJOBNO = s.vaJOBNO
+    WHERE NOT EXISTS (
+        SELECT 1 FROM dbo.JOB_STATUSLOG l
+        WHERE l.iJOBID = t.iJOBID AND l.siFROMSTATUS IS NULL AND l.siTOSTATUS = @stOpen
+    );
+
+    -- 4. Insert progression logs (ASSIGNED -> INPROG -> DONE / CANCEL)
+    INSERT INTO dbo.JOB_STATUSLOG (iJOBID, siFROMSTATUS, siTOSTATUS, iACTIONBY, vaREMARKS, dtACTION)
+    SELECT t.iJOBID, @stOpen, @stAssigned, @createdBy, N'Assigned to technician.', s.dtASSIGNED
+    FROM @Seed s
+    JOIN dbo.JOB_TICKET t ON t.vaJOBNO = s.vaJOBNO
+    WHERE s.siSTATUSID IN (@stAssigned, @stInProg, @stDone)
+      AND NOT EXISTS (
+          SELECT 1 FROM dbo.JOB_STATUSLOG l
+          WHERE l.iJOBID = t.iJOBID AND l.siFROMSTATUS = @stOpen AND l.siTOSTATUS = @stAssigned
+      );
+
+    INSERT INTO dbo.JOB_STATUSLOG (iJOBID, siFROMSTATUS, siTOSTATUS, iACTIONBY, vaREMARKS, dtACTION)
+    SELECT t.iJOBID, @stAssigned, @stInProg, @techId, N'Technician checked in on site.', s.dtCHECKIN
+    FROM @Seed s
+    JOIN dbo.JOB_TICKET t ON t.vaJOBNO = s.vaJOBNO
+    WHERE s.siSTATUSID IN (@stInProg, @stDone)
+      AND NOT EXISTS (
+          SELECT 1 FROM dbo.JOB_STATUSLOG l
+          WHERE l.iJOBID = t.iJOBID AND l.siFROMSTATUS = @stAssigned AND l.siTOSTATUS = @stInProg
+      );
+
+    INSERT INTO dbo.JOB_STATUSLOG (iJOBID, siFROMSTATUS, siTOSTATUS, iACTIONBY, vaREMARKS, dtACTION)
+    SELECT t.iJOBID, @stInProg, @stDone, @techId, N'Job completed.', s.dtCOMPLETED
+    FROM @Seed s
+    JOIN dbo.JOB_TICKET t ON t.vaJOBNO = s.vaJOBNO
+    WHERE s.siSTATUSID = @stDone
+      AND NOT EXISTS (
+          SELECT 1 FROM dbo.JOB_STATUSLOG l
+          WHERE l.iJOBID = t.iJOBID AND l.siFROMSTATUS = @stInProg AND l.siTOSTATUS = @stDone
+      );
+
+    INSERT INTO dbo.JOB_STATUSLOG (iJOBID, siFROMSTATUS, siTOSTATUS, iACTIONBY, vaREMARKS, dtACTION)
+    SELECT t.iJOBID, @stOpen, @stCancel, @createdBy, s.vaREMARKS, s.dtUPDATED
+    FROM @Seed s
+    JOIN dbo.JOB_TICKET t ON t.vaJOBNO = s.vaJOBNO
+    WHERE s.siSTATUSID = @stCancel
+      AND NOT EXISTS (
+          SELECT 1 FROM dbo.JOB_STATUSLOG l
+          WHERE l.iJOBID = t.iJOBID AND l.siFROMSTATUS = @stOpen AND l.siTOSTATUS = @stCancel
+      );
+
+    COMMIT TRAN;
+    PRINT '10 additional job tickets and status logs seeded successfully.';
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK TRAN;
+    THROW;
+END CATCH;
+GO

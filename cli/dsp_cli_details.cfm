@@ -92,14 +92,16 @@
 
             <tbody>
               <cfoutput query="qAssetLift">
-                <cfset nextActive = (val(qAssetLift.btACTIVE) EQ 1) ? 0 : 1>
-                <tr<cfif val(qAssetLift.btACTIVE) EQ 0> class="bg-secondary text-white"</cfif>>
+                <cfset isActive = (val(qAssetLift.btACTIVE) EQ 1)>
+                <cfset nextActive = isActive ? 0 : 1>
+                <cfset actionWord = isActive ? "deactivate" : "activate">
+                <tr<cfif NOT isActive> class="bg-secondary text-white"</cfif>>
                   <td>#val(qAssetLift.iLIFTID)#</td>
                   <td>#encodeForHTML(qAssetLift.vaLIFTLABEL)#</td>
                   <td>#encodeForHTML(qAssetLift.vaBUILDINGBLOCK)#</td>
                   <td>#dateTimeFormat(qAssetLift.dtCREATED, "yyyy-mm-dd HH:nn")#</td>
                   <td>
-                    <cfif val(qAssetLift.btACTIVE) EQ 1>
+                    <cfif isACTIVE>
                       <span class="badge badge-success">In service</span>
                     <cfelse>
                       <span class="badge badge-light text-dark">Inactive</span>
@@ -107,19 +109,12 @@
                   </td>
                   <td>
                     <form method="post" action="index.cfm?fusebox=cli&fuseaction=act_toggle_asset" class="d-inline"
-                          onsubmit="return confirm('Are you sure you want to 
-                          <cfif val(qAssetLift.btACTIVE) EQ 1>
-                            deactivate
-                          <cfelse>
-                            activate
-                          </cfif> 
-                          lift #encodeForJavaScript(qAssetLift.vaLIFTLABEL)#?');"
-                      >
+                          onsubmit="return confirm('Are you sure you want to #actionWord# #encodeForJavaScript(qAssetLift.vaLIFTLABEL)#?')">
                       <input type="hidden" name="clientID" value="#val(qAssetLift.iCLIENTID)#">
                       <input type="hidden" name="liftID" value="#val(qAssetLift.iLIFTID)#">
                       <input type="hidden" name="nextActive" value="#nextActive#">
-                      <button type="submit" class="btn btn-sm <cfif val(qAssetLift.btACTIVE) EQ 1>btn-outline-danger<cfelse>btn-outline-light</cfif>">
-                        <cfif val(qAssetLift.btACTIVE) EQ 1>
+                      <button type="submit" class="btn btn-sm <cfif isACTIVE>btn-outline-danger<cfelse>btn-outline-light</cfif>">
+                        <cfif isACTIVE>
                           Deactivate
                         <cfelse>
                           Activate

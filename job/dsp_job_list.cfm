@@ -1,6 +1,6 @@
 <cfmodule template="../CustomTags/disable_direct.cfm" path="#getCurrentTemplatePath()#">
 
-<cfparam name="attributes.clientID" default="">
+<cfparam name="attributes.clientID" default="0">
 
 <cfset qJob = "">
 
@@ -11,16 +11,23 @@
     <cfprocresult name="qJob" resultset="1">
 </cfstoredproc>
 
-<cfoutput>
-    <h1>Job Tickets for Client: #attributes.clientID#</h1>
-</cfoutput>
+<h1>
+  <cfif val(attributes.clientID) GT 0>
+      <cfoutput>
+          Job Tickets: #qJob.vaCLIENTNAME#
+      </cfoutput>
+      <cfelse>
+        All Job Tickets
+  </cfif>
+</h1>
+
 
 <table class="table">
   <thead class="thead-light">
     <tr>
       <th scope="col">Job No</th>
-      <th scope="col">ClientID</th> <!-- TODO: Change to client's code -->
-      <th scope="col">Lift ID</th> <!-- TODO: change to lift label -->
+      <th scope="col">Client</th>
+      <th scope="col">Lift Label</th>
       <th scope="col">Assigned Tech</th>
       <th scope="col">Priority</th>
       <th scope="col">Reported Fault</th>
@@ -32,13 +39,13 @@
     <cfoutput query="qJob">
         <tr>
           <th scope="row">#qJob.iJOBID#</th>
-          <td>#qJob.iCLIENTID#</td>
-          <td>#qJob.iLIFTID#</td>
+          <td>#qJob.vaCLIENTCODE#</td>
+          <td>#qJob.vaLIFTLABEL#</td>
           <td>#qJob.iASSIGNEDTECHID#</td>
           <td>#qJob.siPRIORITY#</td>
           <td>#qJob.vaREPORTEDFAULT#</td>
           <td>#qJob.dtCREATED#</td>
-          <td>#qJob.siSTATUSID#</td>
+          <td>#qJob.vaSTATUSNAME#</td>
         </tr>
     </cfoutput>
 

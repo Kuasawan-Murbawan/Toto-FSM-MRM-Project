@@ -21,7 +21,7 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT
-      J.iJIOID,
+      J.iJOBID,
       J.vaJOBNO,
       J.iCLIENTID,
       J.iLIFTID,
@@ -29,9 +29,19 @@ BEGIN
       J.siSTATUSID,
       J.siPRIORITY,
       J.vaREPORTEDFAULT,
-      J.dtCREATED
+      J.dtCREATED,
+      C.vaCLIENTCODE,
+      C.vaCLIENTNAME,
+      L.vaLIFTLABEL,
+      S.vaSTATUSNAME
     FROM dbo.JOB_TICKET J WITH(NOLOCK)
-    WHERE @ai_clientid IS NULL OR iCLIENTID = @ai_clientid
-    ORDER BY dtCREATED DESC;
+    INNER JOIN dbo.CLI_CLIENT C WITH(NOLOCK)
+      ON J.iCLIENTID = C.iCLIENTID
+    LEFT JOIN dbo.AST_LIFT L WITH(NOLOCK)
+      ON J.iLIFTID = L.iLIFTID
+    LEFT JOIN dbo.JOB_STATUS S WITH(NOLOCK)
+      ON J.siSTATUSID = S.siSTATUSID
+    WHERE @ai_clientid = 0 OR J.iCLIENTID = @ai_clientid
+    ORDER BY J.dtCREATED DESC;
 END;
 GO
