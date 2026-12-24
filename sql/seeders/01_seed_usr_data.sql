@@ -15,13 +15,13 @@ END;
 IF NOT EXISTS (SELECT 1 FROM dbo.USR_ROLE WHERE vaROLECODE = N'MGR')
 BEGIN
     INSERT INTO dbo.USR_ROLE (vaROLECODE, vaROLENAME, iPERMMASK, btACTIVE)
-    VALUES (N'MGR', N'Operations Manager', 7, 1);
+    VALUES (N'TECH', N'Technician', 7, 1);
 END;
 
 IF NOT EXISTS (SELECT 1 FROM dbo.USR_ROLE WHERE vaROLECODE = N'USER')
 BEGIN
     INSERT INTO dbo.USR_ROLE (vaROLECODE, vaROLENAME, iPERMMASK, btACTIVE)
-    VALUES (N'USER', N'Standard User', 1, 1);
+    VALUES (N'DEV', N'Developer', 1, 1);
 END;
 GO
 
@@ -37,40 +37,40 @@ DECLARE @TestSalt NVARCHAR(64)  = N'sample_salt_test_01';
 DECLARE @TestHash NVARCHAR(128) = N'ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae';
 
 IF @AdminRoleID IS NOT NULL
-   AND NOT EXISTS (SELECT 1 FROM dbo.USR_USER WHERE vaUSERNAME = N'admin' OR vaEMAIL = N'admin@example.local')
+   AND NOT EXISTS (SELECT 1 FROM dbo.USR_USER WHERE vaUSERNAME = N'admin1' OR vaEMAIL = N'admin1@example.local')
 BEGIN
     INSERT INTO dbo.USR_USER (
         siROLEID, iCLIENTID, vaUSERNAME, vaFULLNAME, vaEMAIL, vaPHONE,
         vaPASSHASH, vaPASSSALT, iCONTACTMASK, btACTIVE, dtLASTLOGIN
     )
     VALUES (
-        @AdminRoleID, 1, N'admin', N'System Admin', N'admin@example.local', N'+60123456789',
+        @AdminRoleID, 1, N'admin1', N'System Admin', N'admin1@example.local', N'+60123456789',
         @TestHash, @TestSalt, 5, 1, GETDATE()
     );
 END;
 
 IF @MgrRoleID IS NOT NULL
-   AND NOT EXISTS (SELECT 1 FROM dbo.USR_USER WHERE vaUSERNAME = N'manager1' OR vaEMAIL = N'manager1@example.local')
+   AND NOT EXISTS (SELECT 1 FROM dbo.USR_USER WHERE vaUSERNAME = N'tech1' OR vaEMAIL = N'tech1@example.local')
 BEGIN
     INSERT INTO dbo.USR_USER (
         siROLEID, iCLIENTID, vaUSERNAME, vaFULLNAME, vaEMAIL, vaPHONE,
         vaPASSHASH, vaPASSSALT, iCONTACTMASK, btACTIVE, dtLASTLOGIN
     )
     VALUES (
-        @MgrRoleID, 1, N'manager1', N'Alex Tan', N'manager1@example.local', N'+60198765432',
+        @MgrRoleID, 1, N'tech1', N'Alex Tan', N'tech1@example.local', N'+60198765432',
         @TestHash, @TestSalt, 3, 1, NULL
     );
 END;
 
 IF @UserRoleID IS NOT NULL
-   AND NOT EXISTS (SELECT 1 FROM dbo.USR_USER WHERE vaUSERNAME = N'user1' OR vaEMAIL = N'user1@example.local')
+   AND NOT EXISTS (SELECT 1 FROM dbo.USR_USER WHERE vaUSERNAME = N'dev' OR vaEMAIL = N'dev1@example.local')
 BEGIN
     INSERT INTO dbo.USR_USER (
         siROLEID, iCLIENTID, vaUSERNAME, vaFULLNAME, vaEMAIL, vaPHONE,
         vaPASSHASH, vaPASSSALT, iCONTACTMASK, btACTIVE, dtLASTLOGIN
     )
     VALUES (
-        @UserRoleID, 1, N'user1', N'Nurul Aisyah', N'user1@example.local', NULL,
+        @UserRoleID, 1, N'dev', N'Nurul Aisyah', N'dev@example.local', NULL,
         @TestHash, @TestSalt, 1, 1, NULL
     );
 END;

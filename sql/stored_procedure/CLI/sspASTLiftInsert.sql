@@ -38,7 +38,7 @@ BEGIN
 
     IF EXISTS (
       SELECT 1 
-      FROM dbo.AST_LIFT
+      FROM dbo.AST_LIFT WITH(NOLOCK)
       WHERE iCLIENTID = @ai_clientid
         AND vaBUILDINGBLOCK = @ava_buildingblock
         AND vaLIFTLABEL = @ava_liftlabel
