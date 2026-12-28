@@ -35,7 +35,7 @@
 
             <cfif application.rbac.hasPermission(application.PERM.ASSIGN_JOB)>
               <li class="nav-item">
-                <a class="nav-link" href="index.cfm?fusebox=job&fuseaction=dsp_list">All Jobs</a>
+                <a class="nav-link" href="index.cfm?fusebox=job&fuseaction=dsp_job_list">All Jobs</a>
               </li>
             <cfelseif application.rbac.hasPermission(application.PERM.FIELD_WORK)>
               <li class="nav-item">
