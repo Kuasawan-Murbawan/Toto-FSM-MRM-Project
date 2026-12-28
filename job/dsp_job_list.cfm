@@ -21,6 +21,7 @@
   </cfif>
 </h1>
 
+  <!--- TODO: JOB TYPE DIFFERS BY COLOR --->
 
 <table class="table">
   <thead class="thead-light">
@@ -38,7 +39,7 @@
   <tbody>
     <cfoutput query="qJob">
         <tr>
-          <th scope="row">#qJob.iJOBID#</th>
+          <th scope="row">#qJob.vaJOBNO#</th>
           <td>#qJob.vaCLIENTCODE#</td>
           <td>#qJob.vaLIFTLABEL#</td>
           <td>#qJob.iASSIGNEDTECHID#</td>

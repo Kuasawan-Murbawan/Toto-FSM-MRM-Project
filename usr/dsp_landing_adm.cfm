@@ -7,7 +7,7 @@
 
 <!--- 1. CREATE/ASSIGN JOB --->
 <cfif application.rbac.hasPermission(application.PERM.ASSIGN_JOB)>
-  <a href="index.cfm?fusebox=job&fuseaction=dsp_create">Create a New Job</a>
+  <a href="index.cfm?fusebox=job&fuseaction=dsp_job_form">Create a New Job</a>
 </cfif>
 
 </br>

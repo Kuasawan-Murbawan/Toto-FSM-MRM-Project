@@ -45,7 +45,6 @@ Insert Job ticket
 
 Parameters:
             @ai_clientid          : user's prompt for client id
-            @ava_search           : any searched inputs (vaJOBNO, vaREPORTEDFAULT, vaISSUE)
 
 *******************************************************************************/
 BEGIN
