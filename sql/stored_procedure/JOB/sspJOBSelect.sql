@@ -45,7 +45,7 @@ BEGIN
       ON J.siSTATUSID = S.siSTATUSID
     LEFT JOIN dbo.JOB_TYPE T WITH(NOLOCK)
 		  ON J.vaJOBTYPE = T.vaJOBTYPE
-    WHERE @ai_clientid = 0 OR J.iCLIENTID = @ai_clientid
+    WHERE (@ai_clientid IS NULL OR @ai_clientid = 0 OR J.iCLIENTID = @ai_clientid)
     ORDER BY J.dtCREATED DESC;
 END;
 GO

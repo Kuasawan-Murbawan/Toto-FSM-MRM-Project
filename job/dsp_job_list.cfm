@@ -52,7 +52,11 @@
     <tbody>
       <cfoutput query="qJob">
           <tr>
-            <th scope="row">#qJob.vaJOBNO#</th>
+            <th scope="row">
+              <a href="index.cfm?fusebox=job&fuseaction=dsp_job_details&jobid=#qJob.iJOBID#">
+              #qJob.vaJOBNO#
+              </a>
+            </th>
             <td>
               <a href="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#qJob.iCLIENTID#">
                   #qJob.vaCLIENTCODE#

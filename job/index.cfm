@@ -17,6 +17,11 @@
     <cfinclude template="../layout/footer.cfm">
   </cfcase>
 
+  <cfcase value="dsp_job_details">
+    <cfinclude template="../layout/header.cfm">
+    <cfinclude template="dsp_job_details.cfm">
+    <cfinclude template="../layout/footer.cfm">
+  </cfcase>
 
   <cfcase value="act_save_job">
     <cfinvoke
