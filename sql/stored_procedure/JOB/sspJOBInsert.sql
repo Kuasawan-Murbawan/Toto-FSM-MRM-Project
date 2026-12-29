@@ -18,13 +18,17 @@ CREATE OR ALTER PROCEDURE dbo.sspJOBInsert
     @adt_completed      DATETIME2(0)  = NULL,
 
   -- Audit logs for JOB_STATUSLOG
-  @ai_adminuserid     INT, -- separate because maybe in the future have different user id?
-  @ava_remarks        NVARCHAR(250)   = NULL,   -- for logs (Ticket logged from client call)
+    @ai_adminuserid     INT, -- separate because maybe in the future have different user id?
+    @ava_remarks        NVARCHAR(250)   = NULL,   -- for logs (Ticket logged from client call)
 
-  -- OUTPUT
-  @ai_status          INT           OUTPUT,
-  @ava_message        NVARCHAR(255) OUTPUT,
-  @ava_newjobno       NVARCHAR(20)  OUTPUT
+    @li_logstatus   INT,
+    @lva_logmessage NVARCHAR(255),
+    @li_newlogid    INT;
+
+    -- OUTPUT
+    @ai_status          INT           OUTPUT,
+    @ava_message        NVARCHAR(255) OUTPUT,
+    @ava_newjobno       NVARCHAR(20)  OUTPUT
 AS 
 /*******************************************************************************
 sspJOBSelect
@@ -158,21 +162,20 @@ BEGIN
 
             SET @li_jobid = CAST(SCOPE_IDENTITY() AS INT);
 
-            INSERT INTO dbo.JOB_STATUSLOG(
-              iJOBID,
-              siFROMSTATUS,
-              siTOSTATUS,
-              iACTIONBY,
-              vaREMARKS,
-              dtACTION
-            )VALUES(
-              @li_jobid,
-              NULL,
-              @lsi_openstatusid, -- TODO: use status code for JOB_STATUSLOG to make it more readable
-              @ai_adminuserid,
-              COALESCE(NULLIF(@ava_remarks, N''), N'Ticket Created.'), -- COALESCE: if null, use the string provided, but dont check if empty, so use NULLIF
-              @ldt_now
-            );
+            EXEC dbo.sspJOBStatusLogInsert
+                @ai_jobid       = @li_jobid,
+                @asi_fromstatus = NULL,
+                @asi_tostatus   = @lsi_openstatusid,
+                @ai_actionby    = @ai_adminuserid,
+                @ava_remarks    = @ava_remarks,
+                @adt_action     = @ldt_now,
+                @ai_status      = @li_logstatus   OUTPUT,
+                @ava_message    = @lva_logmessage OUTPUT,
+                @ai_newlogid    = @li_newlogid    OUTPUT;
+
+            IF @li_logstatus <> 0
+                THROW 50020, @lva_logmessage, 1;
+
         COMMIT TRAN;
         SET @ai_status = 0; 
         SET @ava_message = N'Job created successfully.';

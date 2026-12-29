@@ -68,13 +68,14 @@
         <div class="col-4">
             <h2>Asset List</h2>
         </div>
-       <div class="mr-3">
+        <div class="mr-3">
             <a class="btn btn-primary btn-sm"
-              href="index.cfm?fusebox=cli&fuseaction=dsp_asset_form&clientID=<cfoutput>#val(qClient.iCLIENTID)#</cfoutput>">
+                href="index.cfm?fusebox=cli&fuseaction=dsp_asset_form&clientID=<cfoutput>#val(qClient.iCLIENTID)#</cfoutput>">
                 + Add Asset
             </a>
         </div>
     </div>
+    
     <cfif qAssetLift.recordCount EQ 0>
           No records found.
         <cfelse>
