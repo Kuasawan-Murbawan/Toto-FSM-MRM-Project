@@ -23,7 +23,7 @@ CREATE OR ALTER PROCEDURE dbo.sspJOBInsert
 
     @li_logstatus   INT,
     @lva_logmessage NVARCHAR(255),
-    @li_newlogid    INT;
+    @li_newlogid    INT,
 
     -- OUTPUT
     @ai_status          INT           OUTPUT,
