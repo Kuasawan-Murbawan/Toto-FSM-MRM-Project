@@ -83,8 +83,7 @@ BEGIN
                 THROW 50011, 'Invalid job type. Allowed values: BD, EM, IN.', 1;
 
             -- Force EM to defeault priority if caller didn't explicitly override
-            IF @asi_priority IS NULL
-                SET @asi_priority = @lsi_defaultpriority;
+            SET @asi_priority = COALESCE(NULLIF(@asi_priority, 0), @lsi_defaultpriority);
 
 
             -- 3. Fetch 'OPEN' statusID

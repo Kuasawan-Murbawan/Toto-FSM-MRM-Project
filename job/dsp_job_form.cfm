@@ -86,9 +86,10 @@
         <!--- 5. Priority --->
         <div class="form-group">
           <label for="jobPriorityInput">Priority</label>
-          <select class="form-control" id="jobPriorityInput" name="priority" required>
+          <select class="form-control" id="jobPriorityInput" name="priority">
+            <option value="0" selected>-- Select Priority --</option>
             <option value="3">High Priority</option>
-            <option value="2" selected>Medium Priority</option>
+            <option value="2">Medium Priority</option>
             <option value="1">Low Priority</option>
           </select>
         </div>

@@ -17,4 +17,22 @@
     <cfinclude template="../layout/footer.cfm">
   </cfcase>
 
+
+  <cfcase value="act_save_job">
+    <cfinvoke
+        component="job.index"
+        method="act_save_job"
+        argumentcollection="#attributes#"
+        returnvariable="stSaveResult"
+    >
+
+    <cfif stSaveResult.code EQ 0>
+        <cfset session.flashMsg = stSaveResult.message>
+        <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_list" addtoken="false">
+    <cfelse>
+        <cfset session.errorMsg = stSaveResult.message>
+        <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_form" addtoken="false">
+    </cfif>
+  </cfcase>
+
 </cfswitch>
