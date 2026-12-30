@@ -21,7 +21,6 @@ component{
     application.FUSEBOX_ROLES = {
       "usr" : "DEV,ADM,TECH",
       "cli" : "DEV,ADM",
-      // "ast" : "DEV,ADM",  now in cli
       "job" : "DEV,ADM,TECH",
       "dev" : "DEV"
     }
