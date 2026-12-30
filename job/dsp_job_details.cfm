@@ -69,11 +69,11 @@
         <div class="col-md-6">
           <div class="card h-100">
             <div class="card-body">
-              <h6 class="text-uppercase text-muted small mb-2">Assignment &amp; Caller</h6>
+              <h6 class="text-uppercase text-muted small mb-2">Technician &amp; Report</h6>
               <p class="mb-1 small"><strong>Technician:</strong> #encodeForHTML(len(trim(vaTECHNAME)) ? vaTECHNAME : 'Unassigned')#
                 <cfif len(trim(vaTECHPHONE))><span class="text-muted">(#encodeForHTML(vaTECHPHONE)#)</span></cfif>
               </p>
-              <p class="mb-1 small"><strong>Caller:</strong> #encodeForHTML(len(trim(vaCALLERNAME)) ? vaCALLERNAME : '—')#
+              <p class="mb-1 small"><strong>Reported by:</strong> #encodeForHTML(len(trim(vaCALLERNAME)) ? vaCALLERNAME : '—')#
                 <cfif len(trim(vaCALLERPHONE))><span class="text-muted">(#encodeForHTML(vaCALLERPHONE)#)</span></cfif>
               </p>
 

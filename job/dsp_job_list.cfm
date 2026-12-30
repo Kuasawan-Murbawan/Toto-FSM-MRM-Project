@@ -121,11 +121,13 @@
                 <!--- Status badge --->
                 <td class="align-middle text-nowrap">
                   <cfif uCase(qJob.vaSTATUSNAME) EQ "OPEN">
-                    <span class="badge badge-primary">#encodeForHTML(qJob.vaSTATUSNAME)#</span>
+                    <span class="badge badge-dark">#encodeForHTML(qJob.vaSTATUSNAME)#</span>
                   <cfelseif uCase(qJob.vaSTATUSNAME) CONTAINS "COMPLETE">
                     <span class="badge badge-success">#encodeForHTML(qJob.vaSTATUSNAME)#</span>
                   <cfelseif uCase(qJob.vaSTATUSNAME) CONTAINS "CANCEL">
                     <span class="badge badge-secondary">#encodeForHTML(qJob.vaSTATUSNAME)#</span>
+                  <cfelseif uCase(qJob.vaSTATUSNAME) CONTAINS "ASSIGNED">
+                    <span class="badge badge-primary">#encodeForHTML(qJob.vaSTATUSNAME)#</span>
                   <cfelse>
                     <span class="badge badge-info">#encodeForHTML(qJob.vaSTATUSNAME)#</span>
                   </cfif>
