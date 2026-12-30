@@ -21,10 +21,6 @@ CREATE OR ALTER PROCEDURE dbo.sspJOBInsert
     @ai_adminuserid     INT, -- separate because maybe in the future have different user id?
     @ava_remarks        NVARCHAR(250)   = NULL,   -- for logs (Ticket logged from client call)
 
-    @li_logstatus   INT,
-    @lva_logmessage NVARCHAR(255),
-    @li_newlogid    INT,
-
     -- OUTPUT
     @ai_status          INT           OUTPUT,
     @ava_message        NVARCHAR(255) OUTPUT,
@@ -59,13 +55,22 @@ BEGIN
     SET @ava_message = N'Failed to create job';
     SET @ava_newjobno = NULL;
 
+    -- Normalize 0 / negative / to NULL (unassigned)
+    SET @ai_assignedtechid = NULLIF(@ai_assignedtechid, 0);
+    IF @ai_assignedtechid < 0
+        SET @ai_assignedtechid = NULL;
+
+
     DECLARE 
         @ldt_now            DATETIME2(0) = SYSUTCDATETIME(),
         @lva_clientcode     NVARCHAR(15),
         @lsi_defaultpriority SMALLINT,
-        @lsi_openstatusid   SMALLINT,
+        @lsi_statusid       SMALLINT,
         @li_nextSeq         INT,
-        @li_jobid           INT;
+        @li_jobid           INT,
+        @li_logstatus       INT,
+        @lva_logmessage     NVARCHAR(255),
+        @li_newlogid        INT;
 
     BEGIN TRY
         BEGIN TRAN
@@ -89,11 +94,18 @@ BEGIN
             -- Force EM to defeault priority if caller didn't explicitly override
             SET @asi_priority = COALESCE(NULLIF(@asi_priority, 0), @lsi_defaultpriority);
 
-
             -- 3. Fetch 'OPEN' statusID
-            SELECT @lsi_openstatusid = siSTATUSID
+            SELECT @lsi_statusid = siSTATUSID
             FROM dbo.JOB_STATUS WITH (NOLOCK)
             WHERE vaSTATUSCODE = N'OPEN';
+
+            IF @ai_assignedtechid IS NOT NULL
+            BEGIN 
+                -- 3. Fetch 'OPEN' statusID
+                SELECT @lsi_statusid = siSTATUSID
+                FROM dbo.JOB_STATUS WITH (NOLOCK)
+                WHERE vaSTATUSCODE = N'ASSIGNED';
+            END
 
 
             -- 4. Fetch the latest sequence of the same client and jobtype
@@ -151,7 +163,7 @@ BEGIN
                   @ai_liftid, 
                   @ai_createdby, 
                   @ai_assignedtechid,
-                  @lsi_openstatusid, 
+                  @lsi_statusid, 
                   @asi_priority, 
                   @ava_jobtype,
                   @ava_reportedfault,
@@ -165,7 +177,7 @@ BEGIN
             EXEC dbo.sspJOBStatusLogInsert
                 @ai_jobid       = @li_jobid,
                 @asi_fromstatus = NULL,
-                @asi_tostatus   = @lsi_openstatusid,
+                @asi_tostatus   = @lsi_statusid,
                 @ai_actionby    = @ai_adminuserid,
                 @ava_remarks    = @ava_remarks,
                 @adt_action     = @ldt_now,

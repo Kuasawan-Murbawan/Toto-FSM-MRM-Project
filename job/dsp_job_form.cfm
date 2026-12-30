@@ -1,5 +1,13 @@
 <cfmodule template="../CustomTags/disable_direct.cfm" path="#getCurrentTemplatePath()#">
 
+<cfif structKeyExists(session, "flashMsg") AND len(trim(session.flashMsg))>
+  <div class="alert alert-success"><cfoutput>#encodeForHTML(session.flashMsg)#</cfoutput></div>
+  <cfset structDelete(session, "flashMsg")>
+</cfif>
+<cfif structKeyExists(session, "errorMsg") AND len(trim(session.errorMsg))>
+  <div class="alert alert-danger"><cfoutput>#encodeForHTML(session.errorMsg)#</cfoutput></div>
+  <cfset structDelete(session, "errorMsg")>
+</cfif>
 
 <!--- 1. Fetch All Client for user to pick --->
 <cfquery name="qClient">
@@ -64,7 +72,7 @@
         <!--- 3. ASSIGN TECHNICIAN --->
         <label for="assignTechInput">Assign Technician</label>
         <select class="form-control" id="assignTechInput" name="assignedTechID">
-          <option value="">-- Unassigned --</option>
+          <option value="0">-- Unassigned --</option>
           <cfoutput query="qTechUSR">
             <option value="#encodeForHTMLAttribute(qTechUSR.iUSERID)#">
               #encodeForHTML(qTechUSR.vaFULLNAME)#

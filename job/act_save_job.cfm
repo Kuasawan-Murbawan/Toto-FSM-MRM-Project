@@ -22,12 +22,14 @@
 <cfset resultMessage = "">
 <cfset newJobNo = "">
 
-<cfif val(attributes.clientID) GT 0 AND val(attributes.liftID) GT 0 AND val(attributes.assignedtechid) GT 0>
+<cfset technicianID = val(attributes.assignedtechid)>
+
+<cfif val(attributes.clientID) GT 0 AND val(attributes.liftID) GT 0>
   <cfstoredproc procedure="sspJOBInsert" result="spResult">
     <cfprocparam type="in" dbVarName="@ai_clientid"       value="#attributes.clientID#"       cfsqltype="CF_SQL_INTEGER">
     <cfprocparam type="in" dbVarName="@ai_liftid"         value="#attributes.liftID#"         cfsqltype="CF_SQL_INTEGER">
-    <cfprocparam type="in" dbVarName="@ai_createdby"      value="#session.userid#"            cfsqltype="CF_SQL_INTEGER">
-    <cfprocparam type="in" dbVarName="@ai_assignedtechid" value="#attributes.assignedtechid#" cfsqltype="CF_SQL_INTEGER">
+    <cfprocparam type="in" dbVarName="@ai_createdby"      value="#cleanedUserID#"            cfsqltype="CF_SQL_INTEGER">
+    <cfprocparam type="in" dbVarName="@ai_assignedtechid" value="#technicianID#" cfsqltype="CF_SQL_INTEGER" null="#technicianID LTE 0#"> // this will send null
     <cfprocparam type="in" dbVarName="@asi_priority"      value="#attributes.priority#"       cfsqltype="CF_SQL_INTEGER">
     <cfprocparam type="in" dbVarName="@ava_jobtype"       value="#attributes.jobtype#"        cfsqltype="CF_SQL_VARCHAR">
     <cfprocparam type="in" dbVarName="@ava_reportedfault" value="#attributes.reportedfault#"  cfsqltype="CF_SQL_NVARCHAR">
