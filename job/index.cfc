@@ -16,4 +16,14 @@
         <cfreturn result>
     </cffunction>
 
+    <cffunction name="act_assign_tech" access="public" returntype="struct" output="false">
+        <cfargument name="jobID"            type="numeric"  required="false" default="0">
+        <cfargument name="assignedTechID"   type="numeric"  required="false" default="0">
+        
+        <cfset var result = {code=-1, message="Failed to assign technician to job", jobID=val(arguments.jobID)}>
+
+        <cfmodule template="act_assign_tech.cfm" attributecollection="#arguments#">
+        <cfreturn result>
+    </cffunction>
+
 </cfcomponent>

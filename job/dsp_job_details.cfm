@@ -77,7 +77,7 @@
                 <cfif len(trim(vaCALLERPHONE))><span class="text-muted">(#encodeForHTML(vaCALLERPHONE)#)</span></cfif>
               </p>
 
-              <a href="index.cfm?fusebox=job&fuseaction=act_assign_tech&jobID=#iJOBID#">
+              <a href="index.cfm?fusebox=job&fuseaction=dsp_assign_tech&jobID=#iJOBID#">
                   <cfif iASSIGNEDTECHID GT 0>
                     Reassign Technician
 

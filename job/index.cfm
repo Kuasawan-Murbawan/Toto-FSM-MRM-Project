@@ -23,6 +23,12 @@
     <cfinclude template="../layout/footer.cfm">
   </cfcase>
 
+  <cfcase value="dsp_assign_tech">
+    <cfinclude template="../layout/header.cfm">
+    <cfinclude template="dsp_assign_tech.cfm">
+    <cfinclude template="../layout/footer.cfm">
+  </cfcase>
+
   <cfcase value="act_save_job">
     <cfinvoke
         component="job.index"
@@ -37,6 +43,25 @@
     <cfelse>
         <cfset session.errorMsg = stSaveResult.message>
         <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_form" addtoken="false">
+    </cfif>
+  </cfcase>
+
+  <cfcase value="act_assign_tech">
+    <cfinvoke
+      component="job.index"
+      method="act_assign_Tech"
+      argumentcollection="#attributes#"
+      returnvariable="stSaveResult"
+    >
+
+    <cfset jobID = val(stSaveResult.jobID ?: attributes.jobID ?: 0)>
+
+    <cfif stSaveResult.code EQ 0>
+        <cfset session.flashMsg = stSaveResult.message>
+        <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_details&jobID=#jobID#" addtoken="false">
+    <cfelse>
+        <cfset session.errorMsg = stSaveResult.message>
+        <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_details&jobID=#jobID#" addtoken="false">
     </cfif>
   </cfcase>
 
