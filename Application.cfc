@@ -21,11 +21,12 @@ component{
     application.FUSEBOX_ROLES = {
       "usr" : "DEV,ADM,TECH",
       "cli" : "DEV,ADM",
-      "ast" : "DEV,ADM",
+      // "ast" : "DEV,ADM",  now in cli
       "job" : "DEV,ADM,TECH",
       "dev" : "DEV"
     }
 
+    // compiled and created once on the whole app
     application.rbac = createObject("component", "sec.rbac");
 
     return true;
