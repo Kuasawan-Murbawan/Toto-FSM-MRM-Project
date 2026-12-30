@@ -11,7 +11,7 @@ sspJOBSelect
 Fetch a Job full details.
 
 Parameters:
-            @ai_jobid          : user's prompt for client id
+            @ai_jobid          : user's prompt for job id
 
 *******************************************************************************/
 BEGIN
