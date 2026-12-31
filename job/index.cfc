@@ -26,4 +26,14 @@
         <cfreturn result>
     </cffunction>
 
+    <cffunction name="act_checkin_job" access="public" returntype="struct" output="false">
+        <cfargument name="jobID"    type="numeric" required="false" default="0">
+        <cfargument name="techID"    type="numeric" required="false" default="0">
+
+        <cfset result = {code=-1, message="Failed to check in", jobID=val(arguments.jobID)}>
+
+        <cfmodule template="act_checkin_job.cfm" attributecollection="#arguments#">
+        <cfreturn result>
+    </cffunction>
+
 </cfcomponent>

@@ -13,7 +13,7 @@ sspJOBCheckIN
 Technician Check-In procedure:
 1. Validate ticket exists, is assigned to @ai_userid, and is ready for check-in
 2. Update JOB_TICKET (dtCHECKIN, siSTATUSID, dtUPDATED)
-3. Insert JOB_STATUSLOG row
+3. Insert JOB_STATUSLOG
 *******************************************************************************/
 BEGIN
     SET NOCOUNT ON;
@@ -119,7 +119,7 @@ BEGIN
             END;
 
         COMMIT TRAN;
-        SET @ai_status   = 1;
+        SET @ai_status   = 0;
         SET @ava_message = N'Check-in completed';
     END TRY
     BEGIN CATCH

@@ -139,6 +139,13 @@
             <div class="small font-weight-bold">Remarks</div>
             <div>#encodeForHTML(len(trim(vaREMARKS)) ? vaREMARKS : '—')#</div>
           </div>
+          <div>
+            <form method="post" action="index.cfm?fusebox=job&fuseaction=act_checkin_job">
+                <input type="hidden" name="jobID" value="#val(iJOBID)#">
+                <input type="hidden" name="techID" value="#val(session.userID)#">
+                <button type="submit" class="btn btn-primary">Check-In</button>
+            </form>
+          </div>
         </div>
       </div>
 

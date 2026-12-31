@@ -77,6 +77,17 @@
     <cfinclude template="../layout/footer.cfm">
   </cfcase>
 
+  <cfcase value="dsp_job_field_form">
+    <cfif NOT canField>
+      <cfset session.errorMsg = "Only technician can acess the page">
+      <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_list" addtoken="false">
+   
+    </cfif>
+    <cfinclude template="../layout/header.cfm">
+    <cfinclude template="dsp_job_field_form.cfm">
+    <cfinclude template="../layout/footer.cfm">
+  </cfcase>
+
   <cfcase value="act_save_job">
 
     <cfif NOT canAssign>
@@ -123,6 +134,15 @@
         <cfset session.errorMsg = stSaveResult.message>
         <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_details&jobID=#jobID#" addtoken="false">
     </cfif>
+  </cfcase>
+
+  <cfcase value="act_checkin_job">
+    <cfif NOT application.rbac.hasPermission(application.PERM.FIELD_WORK)>
+      <cfset session.errorMsg = "You do not have permission to check in to jobs.">
+      <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_my_jobs" addtoken="false">
+    </cfif>
+
+    <cfinclude template="act_checkin_job.cfm">
   </cfcase>
 
   <cfdefaultcase>
