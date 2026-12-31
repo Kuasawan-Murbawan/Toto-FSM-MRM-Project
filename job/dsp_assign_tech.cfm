@@ -15,6 +15,12 @@
     <cfprocresult name="qJobDetails" resultset="1">
 </cfstoredproc>
 
+<!--- Completed and cancelled job cant assign/reassign --->
+<cfif qJobDetails.btTERMINAL EQ 1>
+  <cfset session.errorMsg = "Cannot edit completed/cancelled job">
+  <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_job_list" addtoken="false">
+</cfif>
+
 <cfquery name="qTechUSR">
   SELECT iUSERID, vaFULLNAME
   FROM dbo.USR_USER WITH(NOLOCK)
@@ -23,16 +29,6 @@
 </cfquery>
 
   <div class="container">
-
-    <!--- 
-      1. vaJOBNO
-      2. vaCLIENTNAME
-      3. vaCLIENTADDRESS
-      4. vaSTATUSNAME
-      5. iASSIGNTECHID
-      6. vaTECHNAME
-    --->
-
     <div class="">
       <cfoutput>
 

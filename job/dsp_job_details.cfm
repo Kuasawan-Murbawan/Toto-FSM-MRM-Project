@@ -57,8 +57,18 @@
           <cfelse>
             <span class="badge badge-secondary mr-2">Low Priority</span>
           </cfif>
-          <span class="badge badge-success mr-2">#encodeForHTML(vaSTATUSNAME)#</span>
+            <span class="badge mr-2
+                <cfif vaSTATUSCODE EQ 'DONE'>
+                  badge-success
+                <cfelseif vaSTATUSCODE EQ "CANCEL">
+                  badge-dark
+                <cfelse>
+                  badge-primary
+                </cfif>
+            ">#encodeForHTML(vaSTATUSNAME)#</span>
+ 
           <a href="index.cfm?fusebox=job&fuseaction=dsp_job_list" class="btn btn-sm btn-outline-secondary">Back</a>
+
         </div>
       </div>
 
