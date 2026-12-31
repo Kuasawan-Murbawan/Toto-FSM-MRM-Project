@@ -57,7 +57,7 @@
           <cfelse>
             <span class="badge badge-secondary mr-2">Low Priority</span>
           </cfif>
-          <span class="badge badge-primary mr-2">#encodeForHTML(vaSTATUSNAME)#</span>
+          <span class="badge badge-success mr-2">#encodeForHTML(vaSTATUSNAME)#</span>
           <a href="index.cfm?fusebox=job&fuseaction=dsp_job_list" class="btn btn-sm btn-outline-secondary">Back</a>
         </div>
       </div>
@@ -69,7 +69,9 @@
             <div class="card-body">
               <h6 class="text-uppercase text-muted small mb-2">Client &amp; Asset</h6>
               <p class="mb-1 font-weight-bold">
-                <a href="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#iCLIENTID#">
+                <cfif isAdmin>
+                  <a href="index.cfm?fusebox=cli&fuseaction=dsp_client_details&clientID=#iCLIENTID#">
+                </cfif>
                 #encodeForHTML(vaCLIENTNAME)# 
                 </a>
                 <span class="text-muted font-weight-normal">(#encodeForHTML(vaCLIENTCODE)#)</span></p>
@@ -91,7 +93,7 @@
                 <cfif len(trim(vaCALLERPHONE))><span class="text-muted">(#encodeForHTML(vaCALLERPHONE)#)</span></cfif>
               </p>
 
-              <cfif application.RBAC.hasPermission(application.PERM.ASSIGN_JOB)>
+              <cfif application.RBAC.hasPermission(application.PERM.ASSIGN_JOB) AND btTERMINAL EQ 0>
                 <a href="index.cfm?fusebox=job&fuseaction=dsp_assign_tech&jobID=#iJOBID#">
                     <cfif iASSIGNEDTECHID GT 0>
                       Reassign Technician

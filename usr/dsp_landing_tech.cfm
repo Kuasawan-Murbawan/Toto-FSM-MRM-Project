@@ -12,7 +12,7 @@
             Your assigned lift fault jobs will appear here for on-site Check-In and evidence upload.
         </p>
         <cfif application.rbac.hasPermission(application.PERM.FIELD_WORK)>
-            <a href="index.cfm?fusebox=tech&fuseaction=dsp_tech_jobs" class="btn btn-success btn-block">
+            <a href="index.cfm?fusebox=job&fuseaction=dsp_my_jobs" class="btn btn-success btn-block">
                 View All My Assigned Jobs
             </a>
         </cfif>

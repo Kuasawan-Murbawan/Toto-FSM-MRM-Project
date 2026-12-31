@@ -35,6 +35,7 @@ BEGIN
       J.siSTATUSID,
       S.vaSTATUSCODE,
       S.vaSTATUSNAME,
+      S.btTERMINAL,
       L.iLIFTID,
       L.vaBUILDINGBLOCK,
       L.vaLIFTLABEL,

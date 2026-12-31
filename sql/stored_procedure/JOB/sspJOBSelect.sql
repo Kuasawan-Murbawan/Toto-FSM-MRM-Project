@@ -3,7 +3,8 @@ GO
 
 CREATE OR ALTER PROCEDURE dbo.sspJOBSelect
     @ai_clientid    INT = NULL,
-    @ava_search     NVARCHAR(50) = NULL
+    @ava_search     NVARCHAR(50) = NULL,
+    @ai_assignedtechid  INT = NULL
 AS
 /*******************************************************************************
 sspJOBSelect
@@ -45,7 +46,28 @@ BEGIN
       ON J.siSTATUSID = S.siSTATUSID
     LEFT JOIN dbo.JOB_TYPE T WITH(NOLOCK)
 		  ON J.vaJOBTYPE = T.vaJOBTYPE
-    WHERE (@ai_clientid IS NULL OR @ai_clientid = 0 OR J.iCLIENTID = @ai_clientid)
+    WHERE
+      -- filter by clients 
+      (
+        @ai_clientid IS NULL
+        OR @ai_clientid = 0
+        OR J.iCLIENTID = @ai_clientid
+      )
+      -- Techinician assigned jobs
+      AND
+      (
+        @ai_assignedtechid IS NULL
+        OR @ai_assignedtechid = 0
+        OR J.iASSIGNEDTECHID = @ai_assignedtechid
+      )
+      -- Search filter
+      AND (
+            @ava_search IS NULL
+            OR LTRIM(RTRIM(@ava_search)) = N''
+            OR J.vaJOBNO LIKE N'%' + @ava_search + N'%'
+            OR J.vaREPORTEDFAULT LIKE N'%' + @ava_search + N'%'
+            OR J.vaISSUE LIKE N'%' + @ava_search + N'%'
+        )
     ORDER BY J.dtCREATED DESC;
 END;
 GO
