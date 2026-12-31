@@ -13,7 +13,7 @@
   </cfcase>
 
   <cfdefaultcase>
-    <cflocation url="index.cfm?fusebox=sec&fuseaction=dsp_login" addtoken="false">
+    <cflocation url="index.cfm?fusebox=usr&fuseaction=dsp_landing" addtoken="false">
   </cfdefaultcase>
 
 

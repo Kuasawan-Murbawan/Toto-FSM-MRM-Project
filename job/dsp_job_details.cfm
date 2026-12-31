@@ -9,12 +9,26 @@
   <cfset structDelete(session, "errorMsg")>
 </cfif>
 
+<cfparam name="attributes.jobID" default="0">
+
+<cfset userID = val(session.userID)>
 <cfset jobID = val(attributes.jobID)>
+<cfset isAdmin = application.RBAC.hasPermission(application.PERM.ASSIGN_JOB)>
+
+<cfif jobID EQ 0>
+  <cfset session.errorMsg = "Job not found">
+  <cflocation url="index.cfm?fusebox=job&fuseaction=default_case" addtoken="false">
+</cfif>
 
 <cfstoredproc procedure="sspJOBGetDetails">
   <cfprocparam type="in" dbVarName="@ai_jobid" value="#jobID#" cfsqltype="CF_SQL_INTEGER">
   <cfprocresult name="qJob" resultset="1">
 </cfstoredproc>
+
+<cfif NOT isAdmin AND qJob.iASSIGNEDTECHID NEQ userID>
+    <cfset session.errorMsg = "You can't access this job details">
+    <cflocation url="index.cfm?fusebox=job&fuseaction=dsp_my_jobs" addtoken="false">
+</cfif>
 
 <div class="container py-4">
 
@@ -77,14 +91,17 @@
                 <cfif len(trim(vaCALLERPHONE))><span class="text-muted">(#encodeForHTML(vaCALLERPHONE)#)</span></cfif>
               </p>
 
-              <a href="index.cfm?fusebox=job&fuseaction=dsp_assign_tech&jobID=#iJOBID#">
-                  <cfif iASSIGNEDTECHID GT 0>
-                    Reassign Technician
+              <cfif application.RBAC.hasPermission(application.PERM.ASSIGN_JOB)>
+                <a href="index.cfm?fusebox=job&fuseaction=dsp_assign_tech&jobID=#iJOBID#">
+                    <cfif iASSIGNEDTECHID GT 0>
+                      Reassign Technician
 
-                  <cfelse>
-                    Assign Technician
-                  </cfif>
-              </a>
+                    <cfelse>
+                      Assign Technician
+                    </cfif>
+                </a>
+              </cfif>
+              
             </div>
           </div>
         </div>
